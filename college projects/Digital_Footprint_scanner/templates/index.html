@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Digital Footprint Scanner</title>
+
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #4facfe, #00f2fe);
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            width: 40%;
+            margin: 80px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+        }
+
+        h1 {
+            font-family: Comic Sans MS;
+        }
+
+        .subtitle {
+            color: gray;
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        select, input {
+            width: 85%;
+            padding: 10px;
+            margin-top: 5px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+        }
+
+        /* BUTTON GROUP */
+        .button-group {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .button-group button {
+            padding: 12px 25px;
+            border: none;
+            color: white;
+            font-size: 16px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        /* Scan button */
+        .scan-btn {
+            background: #4facfe;
+        }
+
+        .scan-btn:hover {
+            background: #00c6ff;
+        }
+
+        /* History button */
+        .history-btn {
+            background: #4facfe;
+        }
+
+        .history-btn:hover {
+            background: #00c6ff;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>🔍 Digital Footprint Scanner</h1>
+    <p class="subtitle">Analyze your digital presence and privacy risk</p>
+
+    <form action="/result" method="POST">
+        <label>Select Analysis Type</label>
+        <select name="type">
+            <option value="username">Username Analyzer</option>
+            <option value="email">Email Analyzer</option>
+            <option value="password">Password Analyzer</option>
+        </select>
+
+        <label>Enter Input</label>
+        <input type="text" name="user_name" placeholder="Enter input" required>
+
+        <!-- BUTTONS -->
+        <div class="button-group">
+            <button type="submit" class="scan-btn">Scan Now</button>
+            <button type="button" class="history-btn" onclick="window.location.href='/history'">
+                History
+            </button>
+        </div>
+    </form>
+</div>
+
+</body>
+</html>

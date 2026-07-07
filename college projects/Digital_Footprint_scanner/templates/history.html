@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Scan History</title>
+
+    <style>
+        body {
+		font-family: 'Segoe UI';
+    		background: linear-gradient(135deg, #4facfe, #00f2fe);
+    		display: flex;
+    		justify-content: center;   /* horizontal center */
+    		align-items: center;       /* vertical center */
+    		height: 100vh;             /* full screen height */
+    		margin: 0;       
+ 	}
+
+        .container {
+            	width: 60%;
+    		background: white;
+    		padding: 25px;
+    		border-radius: 10px;
+		text-align: center;
+        }
+
+        table {
+            width: 100%;
+            margin-top: 20px;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 10px;
+            border: 1px solid #ccc;
+        }
+
+        th {
+            background: #4facfe;
+            color: white;
+        }
+
+        button {
+            margin-top: 15px;
+            padding: 10px 20px;
+            border: none;
+            background: red;
+            color: white;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        a {
+            display: block;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>📜 Scan History</h2>
+
+    <table>
+        <tr>
+            <th>Type</th>
+            <th>Input</th>
+            <th>Score</th>
+            <th>Level</th>
+        </tr>
+
+        {% for h in history %}
+        <tr>
+            <td>{{ h[0] }}</td>
+            <td>{{ h[1] }}</td>
+            <td>{{ h[2] }}</td>
+            <td>{{ h[3] }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <!-- Clear History -->
+    <form action="/clear_history">
+        <button>🗑 Clear History</button>
+    </form>
+
+    <a href="/">⬅ Back to Home</a>
+</div>
+
+</body>
+</html>
